@@ -11,9 +11,6 @@
                 <field name="operation_type_additional_quantities" invisible="1"/>
                 <button name="new_force_availability" string="Force Availability" invisible="block_manual_lines or state not in ('confirmed', 'waiting', 'assigned') or not is_locked" type="object"/>
             </button>
-            <xpath expr="//button[@name='button_validate'][hasclass('o_btn_validate')]" position="attributes">
-                <attribute name="invisible">(state in ('waiting', 'assigned', 'done', 'cancel')) or (state in ('draft') and operation_type_additional_quantities)</attribute>
-            </xpath>
             <field name="partner_id" position="attributes">
                 <attribute name="readonly"/>
             </field>
