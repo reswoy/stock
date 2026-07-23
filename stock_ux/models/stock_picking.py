@@ -128,6 +128,19 @@ class StockPicking(models.Model):
         # we send to skip a process of check qty when is sending through the copy method.
         return super()._put_in_pack(move_line_ids.with_context(put_in_pack=True))
 
+    def action_add_entire_packs(self, package_id):
+        """Let Odoo move complete package hierarchies atomically.
+
+        The standard operation creates the destination move lines before it
+        removes/rebalances the source package lines.  During that intermediate
+        state, the computed move quantity can temporarily exceed the demand.
+        The final state is valid, so the Stock UX manual over-transfer guard
+        must not interrupt this core operation.
+        """
+        return super(StockPicking, self.with_context(stock_ux_add_entire_packs=True)).action_add_entire_packs(
+            package_id
+        )
+
     @api.onchange("number_of_packages")
     def _check_number_of_packages(self):
         """

@@ -54,6 +54,8 @@ class StockMove(models.Model):
     @api.constrains("quantity")
     def _check_quantity(self):
         precision = self.env["decimal.precision"].precision_get("Product Unit of Measure")
+        if self.env.context.get("stock_ux_add_entire_packs"):
+            return super()._check_quantity()
         if any(self.filtered(lambda x: x.location_dest_usage == "inventory")):
             return super()._check_quantity()
         elif any(
