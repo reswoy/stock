@@ -36,7 +36,7 @@ class StockPicking(models.Model):
         # interrupted those standard atomic operations.
         precision = self.env["decimal.precision"].precision_get("Product Unit of Measure")
         moves_over_demand = self.move_ids.filtered(
-            lambda move: move.location_dest_usage != "inventory"
+            lambda move: move.picking_id.picking_type_id.code == "outgoing"
             and move.picking_id.picking_type_id.block_additional_quantity
             and float_compare(move.quantity, move.product_uom_qty, precision_digits=precision) > 0
         )
